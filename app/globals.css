@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html,
+  body {
+    background: #0a0a0b;
+    color: #e8e8ea;
+    font-feature-settings: "ss01", "cv11";
+  }
+  body {
+    font-family:
+      "Inter",
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: rgba(255, 107, 53, 0.35);
+    color: #fff;
+  }
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #26262d;
+    border-radius: 8px;
+    border: 2px solid #0a0a0b;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #34343d;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(22, 22, 26, 0.6);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+  }
+  .gradient-border {
+    background:
+      linear-gradient(#16161a, #16161a) padding-box,
+      linear-gradient(135deg, rgba(255, 107, 53, 0.4), rgba(255, 107, 53, 0.05))
+        border-box;
+    border: 1px solid transparent;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:bg-bg-hover hover:border-border;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-3 py-2 text-sm font-medium text-fg transition-colors hover:bg-bg-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-icon {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-bg-hover hover:text-fg;
+  }
+  .input-base {
+    @apply w-full rounded-lg border border-border bg-bg-soft px-3 py-2 text-sm text-fg placeholder:text-fg-dim focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-border bg-bg-soft px-2 py-0.5 text-[11px] font-medium text-fg-muted;
+  }
+  .badge-accent {
+    @apply inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent;
+  }
+}
+
+/* Markdown / prose tweaks for chat output */
+.prose-mimo {
+  @apply text-[14.5px] leading-relaxed text-fg;
+}
+.prose-mimo p {
+  margin: 0.5em 0;
+}
+.prose-mimo p:first-child {
+  margin-top: 0;
+}
+.prose-mimo p:last-child {
+  margin-bottom: 0;
+}
+.prose-mimo strong {
+  color: #fff;
+  font-weight: 600;
+}
+.prose-mimo a {
+  color: #ff6b35;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-mimo code {
+  background: #0a0a0b;
+  border: 1px solid #26262d;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+}
+.prose-mimo pre {
+  background: #0a0a0b;
+  border: 1px solid #26262d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  margin: 0.7em 0;
+}
+.prose-mimo pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.85em;
+  color: #c9c9cf;
+}
+.prose-mimo ul,
+.prose-mimo ol {
+  margin: 0.5em 0;
+  padding-left: 1.4em;
+}
+.prose-mimo li {
+  margin: 0.2em 0;
+}
+.prose-mimo blockquote {
+  border-left: 3px solid #ff6b35;
+  background: rgba(255, 107, 53, 0.06);
+  padding: 6px 12px;
+  margin: 0.6em 0;
+  color: #b9b9c2;
+}
+.prose-mimo h1,
+.prose-mimo h2,
+.prose-mimo h3 {
+  font-weight: 600;
+  color: #fff;
+  margin: 1em 0 0.4em;
+}
+.prose-mimo h1 {
+  font-size: 1.25em;
+}
+.prose-mimo h2 {
+  font-size: 1.1em;
+}
+.prose-mimo h3 {
+  font-size: 1em;
+}
+.prose-mimo table {
+  border-collapse: collapse;
+  margin: 0.7em 0;
+  font-size: 0.9em;
+}
+.prose-mimo th,
+.prose-mimo td {
+  border: 1px solid #26262d;
+  padding: 6px 10px;
+}
+.prose-mimo th {
+  background: #16161a;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* Reasoning block: dim italic with accent stripe */
+.reasoning-block {
+  border-left: 2px solid rgba(255, 107, 53, 0.3);
+  background: rgba(255, 107, 53, 0.04);
+  padding: 8px 12px;
+  margin: 4px 0;
+  font-size: 13px;
+  color: #9a9aa3;
+  font-style: italic;
+  white-space: pre-wrap;
+}
